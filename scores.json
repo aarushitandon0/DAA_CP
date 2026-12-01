@@ -1,0 +1,100 @@
+{
+  "Coin Rush": [
+    {
+      "player": "Aarushi Tandon",
+      "score": 100,
+      "detail": "normal amount 88: 6 coins (opt 6)",
+      "when": "2026-10-30 19:27"
+    },
+    {
+      "player": "aarushi",
+      "score": 86,
+      "detail": "normal amount 249: 7 coins (opt 6)",
+      "when": "2026-10-31 10:25"
+    }
+  ],
+  "Tower of Hanoi": [
+    {
+      "player": "shivi",
+      "score": 88,
+      "detail": "4 disks, 17 moves, 39.3s",
+      "when": "2026-10-31 08:29"
+    },
+    {
+      "player": "aarushi",
+      "score": 88,
+      "detail": "4 disks, 17 moves, 41.7s",
+      "when": "2026-10-31 10:23"
+    }
+  ],
+  "Backpack Heist": [
+    {
+      "player": "shivi",
+      "score": 88,
+      "detail": "value 140 (optimal 160)",
+      "when": "2026-10-31 08:29"
+    },
+    {
+      "player": "aarushi",
+      "score": 52,
+      "detail": "value 60 (optimal 115)",
+      "when": "2026-10-31 10:25"
+    }
+  ],
+  "Island Hopper": [
+    {
+      "player": "shivi",
+      "score": 52,
+      "detail": "cost 227 (MST 119)",
+      "when": "2026-10-31 08:34"
+    },
+    {
+      "player": "aarushi",
+      "score": 70,
+      "detail": "cost 159 (MST 112)",
+      "when": "2026-10-31 10:27"
+    }
+  ],
+  "Job Slot Rush": [
+    {
+      "player": "shivi",
+      "score": 100,
+      "detail": "profit 340 (optimal 340)",
+      "when": "2026-10-31 08:35"
+    },
+    {
+      "player": "shivi",
+      "score": 0,
+      "detail": "profit 0 (optimal 290)",
+      "when": "2026-10-31 08:36"
+    }
+  ],
+  "Merge Master": [
+    {
+      "player": "shivi",
+      "score": 71,
+      "detail": "7 swaps (min 5), 18.2s",
+      "when": "2026-10-31 08:37"
+    },
+    {
+      "player": "aarushi",
+      "score": 100,
+      "detail": "7 swaps (min 7), 18.0s",
+      "when": "2026-10-31 10:28"
+    }
+  ],
+  "NP-Hard Maze (TSP)": [
+    {
+      "player": "shivi",
+      "score": 57,
+      "detail": "tour 315.5 (optimal 179.7)",
+      "when": "2026-10-31 08:43"
+    },
+    {
+      "player": "shivi",
+      "score": 83,
+      "detail": "tour 200.5 (optimal 166.3)",
+      "when": "2026-10-31 08:44"
+    }
+  ]
+}
