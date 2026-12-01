@@ -15,6 +15,7 @@ from common import (W, H, FPS, BG, PANEL, PANEL2, WHITE, GREY, ACCENT, GREEN, RE
 GAME = "N-Queens"
 BOARD_X, BOARD_Y, BOARD_SIZE = 20, 70, 580
 SPEEDS = [2, 6, 20, 80]   # solver steps per second
+WATCHED = set()           # (player, n) pairs whose solution was shown; kept until the program closes
 
 
 def safe(cols, row, col):
@@ -98,7 +99,7 @@ def run(screen, player):
         return {"queens": set(), "placements": 0, "start": time.time(), "won": False, "time": 0,
                 "score": 0, "watch": False, "gen": None, "sboard": [-1] * n, "last": None,
                 "log": [], "timer": 0.0, "sdone": False, "splaces": 0, "sbacks": 0,
-                "stats": solver_stats(n), "nsol": count_solutions(n), "used_solver": False}
+                "stats": solver_stats(n), "nsol": count_solutions(n), "used_solver": (player, n) in WATCHED}
 
     s = reset()
 
@@ -125,6 +126,7 @@ def run(screen, player):
             elif btn_solve.clicked(event):
                 s.update({"watch": True, "gen": solver_steps(n), "sboard": [-1] * n, "last": None,
                           "log": [], "timer": 0.0, "sdone": False, "splaces": 0, "sbacks": 0})
+                WATCHED.add((player, n))
                 if not s["won"]:
                     s["used_solver"] = True
             elif btn_back.clicked(event):
@@ -241,7 +243,11 @@ def run(screen, player):
                         s["score"], "  (solver used: not saved)" if s["used_solver"] else ""), YELLOW),
                 ]
             else:
-                lines.append(("Stuck? Press 'Watch Backtracking' (no score this round).", GREY))
+                if s["used_solver"]:
+                    hint = "You watched the solution for N=%d, so this size is not scored until you restart." % n
+                else:
+                    hint = "Stuck? Press 'Watch Backtracking' (N=%d then gives no score until you restart)." % n
+                lines.append((hint, GREY))
             lines.append((score_line(GAME), GREY))
             paragraph(screen, lines, x0, y0, wid, 17)
         btn_menu.draw(screen)

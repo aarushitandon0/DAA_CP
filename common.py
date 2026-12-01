@@ -6,8 +6,35 @@ import time
 
 import pygame
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+
+def load_env():
+    """Read KEY=VALUE lines from .env (optional). Real environment variables win."""
+    values = {}
+    try:
+        with open(os.path.join(BASE_DIR, ".env"), encoding="utf-8-sig") as f:
+            for line in f:
+                key, sep, value = line.strip().partition("=")
+                if sep and not key.startswith("#"):
+                    values[key.strip()] = value.strip()
+    except (OSError, UnicodeError):
+        pass
+    values.update(os.environ)
+    return values
+
+
+def read_fps(value):
+    try:
+        return max(10, min(240, int(value)))
+    except (TypeError, ValueError):
+        return 60
+
+
+ENV = load_env()
+
 W, H = 1100, 720
-FPS = 60
+FPS = read_fps(ENV.get("ALGOARCADE_FPS"))
 
 BG = (22, 25, 37)
 PANEL = (38, 43, 62)
@@ -22,7 +49,7 @@ YELLOW = (245, 200, 70)
 ORANGE = (245, 145, 60)
 PURPLE = (170, 120, 240)
 
-SCORE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "scores.json")
+SCORE_FILE = os.path.join(BASE_DIR, ENV.get("ALGOARCADE_SCORE_FILE") or "scores.json")
 
 _fonts = {}
 
